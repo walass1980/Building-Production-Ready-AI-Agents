@@ -13,8 +13,8 @@ messages = [
 
 while True:
     stream = chat(
-        model:model,
-        messages:messages,
+        model=model,
+        messages=messages,
         stream=True,
     )
 
