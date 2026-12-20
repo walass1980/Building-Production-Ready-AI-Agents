@@ -1,7 +1,7 @@
 from ollama import chat
 
 model = 'phi3:mini'
-greeting ='Type anything to start the conversation with the mpdel> '
+greeting ='Type anything to start the conversation with the model> '
 prompt = input(greeting)
 
 content = ''
@@ -18,7 +18,7 @@ while True:
         stream=True,
     )
 
-    for cunk in stream:
+    for chunk in stream:
         if chunk.message.content:
             print(chunk.message.content, end='', flush=True)
             content += chunk.message.content
