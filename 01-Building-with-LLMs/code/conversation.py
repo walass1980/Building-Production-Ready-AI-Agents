@@ -10,3 +10,19 @@ messages = [
     { 'role': 'user', 'content': 'My name is Alice. '},
     { 'role': 'user', 'content': prompt}
 ]
+
+while True:
+    stream = chat(
+        model:model,
+        messages:messages,
+        stream=True,
+    )
+
+    for cunk in stream:
+        if chunk.message.content:
+            print(chunk.message.content, end='', flush=True)
+            content += chunk.message.content
+
+    print("\n[Done responding]\n")
+    prompt = input(greeting)
+    messages.append({ 'role': 'user', 'content': prompt})        
