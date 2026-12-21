@@ -25,3 +25,21 @@ def add_two_numbers(a: int, b: int) -> int:
   Returns:
       int: The sum of the two numbers
     """        
+
+    return a + b
+
+add_two_numbers_tool = {
+    'type': 'function',
+    'function': {
+        'name': 'add_two_numbers',
+        'description': 'Add two numbers',
+        'parameters': {
+            'type': 'object',
+            'properties': {
+                'a': {'type': 'integer', 'description': 'The first number'},
+                'b': {'type': 'integer', 'description': 'The second number'}
+            },
+            'required': ['a', 'b']
+        },
+    },
+},
