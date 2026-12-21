@@ -12,11 +12,11 @@ class CalculationResult(BaseModel):
     result: str
 
 def log(str:str):
-    print(f"[LOG] {str}")
+   print(f"[LOG] {str}")
 
 def add_two_numbers(a: int, b: int) -> int:
-    """
-    Add two numbers
+  """
+  Add two numbers
 
   Args:
       a (int): The first number
@@ -24,25 +24,24 @@ def add_two_numbers(a: int, b: int) -> int:
 
   Returns:
       int: The sum of the two numbers
-    """        
-
-    return a + b
+  """
+  return a + b
 
 add_two_numbers_tool = {
-    'type': 'function',
-    'function': {
-        'name': 'add_two_numbers',
-        'description': 'Add two numbers',
-        'parameters': {
-            'type': 'object',
-            'properties': {
-                'a': {'type': 'integer', 'description': 'The first number'},
-                'b': {'type': 'integer', 'description': 'The second number'}
-            },
-            'required': ['a', 'b']
-        },
+  'type': 'function',
+  'function': {
+    'name': 'add_two_numbers',
+    'description': 'Add two numbers',
+    'parameters': {
+      'type': 'object',
+      'required': ['a', 'b'],
+      'properties': {
+        'a': {'type': 'integer', 'description': 'The first number'},
+        'b': {'type': 'integer', 'description': 'The second number'},
+      },
     },
-},
+  },
+}   
 
 messages = [
     {'role': 'system', 'content': 'You are a helpful assistant that can call tools to answer user questions.'}
