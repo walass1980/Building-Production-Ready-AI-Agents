@@ -13,3 +13,25 @@ products = [
     (2, 'Smartphone', 499.99),
     (3, 'Tablet', 299.99),
 ]
+
+cursor.executemany('INSERT OR INGNORE INTO products VALUES (?, ?, ?)', products)
+
+def get_products(max_price: float | None = None):
+    """
+    Fetches a list of products from the database, optionally filtered by price.
+
+    Args:
+      max_price: Optional max price filter.
+
+    Returns:
+      list: A list of product names with prices if the request is successful, otherwise a list with an error message.
+    """
+    if max_price is None:
+        cursor.execute('SELECT name, price FROM products')
+    else:
+        cursor.execute('SELECT name, price FROM products WHERE price <= ?', (max_price))
+
+    data = cursor.fetchall()
+    if data:
+          return [f"{product[0]} (${product[1]})" for product in data]
+    return ['Unable to fetch data']
