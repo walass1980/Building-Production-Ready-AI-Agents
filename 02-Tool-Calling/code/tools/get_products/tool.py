@@ -3,18 +3,19 @@ import sqlite3
 conn = sqlite3.connect('products.db')
 cursor = conn.cursor()
 
-cursor.execute('''
+cursor.execute(
+    '''
 CREATE TABLE IF NOT EXISTS products (
-    id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, price REAL
-''')
-
+    id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, price REAL)'''
+)
 products = [
     (1, 'Laptop', 999.99),
     (2, 'Smartphone', 499.99),
     (3, 'Tablet', 299.99),
 ]
 
-cursor.executemany('INSERT OR INGNORE INTO products VALUES (?, ?, ?)', products)
+cursor.executemany('INSERT OR IGNORE INTO products VALUES (?, ?, ?)', products)
+conn.commit()
 
 def get_products(max_price: float | None = None):
     """
